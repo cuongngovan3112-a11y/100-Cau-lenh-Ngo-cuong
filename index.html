@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI MASTER — 100 AI Use Cases | NGÔ CƯƠNG VORIAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#23395d;--bg2:#1d3052;--bg3:#1a2b4a;
+  --surf:#2a4270;--surf2:#2e4878;
+  --bord:rgba(139,92,246,0.22);--bord2:rgba(255,255,255,0.12);
+  --gold:#F5C518;--gold2:#FFB800;--orange:#FF6B35;
+  --violet:#8B5CF6;--violet2:#A78BFA;--blue:#3B82F6;
+  --green:#10B981;--red:#EF4444;
+  --text:#EEF0FF;--muted:#9aaec8;--muted2:#5a7599;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+
+/* ─── WELCOME SCREEN ─── */
+#welcome{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.wc-box{
+  text-align:center;padding:3rem 2.5rem;
+  background:var(--surf);border:1px solid var(--bord);
+  border-radius:24px;max-width:420px;width:90%;
+  box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 80px rgba(139,92,246,0.08);
+  position:relative;overflow:hidden;
+}
+.wc-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--gold),transparent);}
+.wc-icon{font-size:3rem;margin-bottom:1rem;}
+.wc-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;
+  color:var(--gold);margin-bottom:.3rem;}
+.wc-sub{font-size:.8rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2rem;}
+.wc-label{font-size:.85rem;color:var(--muted);text-align:left;margin-bottom:.5rem;}
+.wc-input{
+  width:100%;padding:.85rem 1rem;
+  background:var(--surf2);border:1px solid var(--bord2);
+  border-radius:10px;color:var(--text);font-size:1rem;
+  font-family:'Be Vietnam Pro',sans-serif;outline:none;
+  transition:border-color .2s;
+}
+.wc-input:focus{border-color:var(--violet);}
+.wc-input::placeholder{color:var(--muted2);}
+.wc-btn{
+  width:100%;padding:.9rem;margin-top:1rem;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;font-weight:800;font-size:1rem;
+  border:none;border-radius:12px;cursor:pointer;
+  font-family:'Be Vietnam Pro',sans-serif;
+  box-shadow:0 8px 24px rgba(139,92,246,0.3);
+  transition:all .3s;
+}
+.wc-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(139,92,246,.45);}
+.wc-mode{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.2rem;
+  font-size:.78rem;color:var(--muted);cursor:pointer;}
+.mode-toggle{width:32px;height:18px;background:var(--violet);border-radius:9px;
+  position:relative;transition:background .2s;}
+.mode-toggle::after{content:'🌙';position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  font-size:.65rem;line-height:1;}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  height:54px;display:flex;align-items:center;gap:1rem;
+  padding:0 1.5rem;flex-shrink:0;
+  background:rgba(26,43,74,0.97);
+  border-bottom:1px solid var(--bord);
+  backdrop-filter:blur(20px);position:relative;z-index:10;
+}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--gold),transparent);opacity:.4;}
+.tb-logo{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:800;
+  color:var(--gold);white-space:nowrap;display:flex;align-items:center;gap:.4rem;}
+.tb-dot{width:7px;height:7px;border-radius:50%;background:var(--violet);
+  box-shadow:0 0 8px var(--violet);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.tb-sep{width:1px;height:18px;background:var(--bord2);}
+.tb-lv{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,.25);
+  padding:.25rem .75rem;border-radius:100px;font-size:.75rem;font-weight:700;color:var(--violet2);
+}
+.tb-lvname{font-size:.82rem;font-weight:600;color:var(--text);}
+.tb-xp{
+  margin-left:auto;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:#000;font-weight:800;font-size:.78rem;
+  padding:.28rem .9rem;border-radius:100px;
+  box-shadow:0 0 16px rgba(245,197,24,.3);
+  white-space:nowrap;display:flex;align-items:center;gap:.3rem;
+  animation:xpglow 3s ease-in-out infinite;
+}
+@keyframes xpglow{0%,100%{box-shadow:0 0 16px rgba(245,197,24,.25)}50%{box-shadow:0 0 28px rgba(245,197,24,.5)}}
+.tb-prog{display:flex;align-items:center;gap:.6rem;font-size:.74rem;color:var(--muted);}
+.tb-prog span{color:var(--text);font-weight:700;}
+.mprog{width:72px;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;}
+.mprog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--blue));transition:width .4s;}
+.tb-author{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;white-space:nowrap;}
+.tb-author span{color:var(--violet2);}
+
+/* ─── LAYOUT ─── */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  width:200px;flex-shrink:0;
+  background:var(--bg2);border-right:1px solid var(--bord);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.sb-head{padding:1rem 1.2rem .8rem;border-bottom:1px solid var(--bord2);}
+.sb-logo{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;
+  color:var(--gold);line-height:1.15;}
+.sb-sub{font-size:.6rem;color:var(--muted);margin-top:.1rem;letter-spacing:.1em;text-transform:uppercase;}
+.sb-user{padding:.7rem 1.2rem;border-bottom:1px solid var(--bord2);
+  display:flex;align-items:center;gap:.6rem;}
+.sb-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.7rem;color:#fff;}
+.sb-urole{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.sb-uname{font-size:.82rem;font-weight:700;color:var(--gold);}
+.sb-sec{font-size:.6rem;color:var(--muted2);text-transform:uppercase;
+  letter-spacing:.12em;font-weight:700;padding:.75rem 1.2rem .3rem;}
+.sb-list{flex:1;overflow-y:auto;padding-bottom:.5rem;}
+.sb-list::-webkit-scrollbar{width:2px;}
+.sb-list::-webkit-scrollbar-thumb{background:var(--bord);}
+.sb-item{display:flex;align-items:center;gap:.6rem;padding:.5rem 1.2rem;
+  cursor:pointer;transition:all .2s;position:relative;border-left:2px solid transparent;}
+.sb-item:hover{background:rgba(255,255,255,.03);}
+.sb-item.active{background:rgba(139,92,246,.09);border-left-color:var(--violet);}
+.sb-item.done{border-left-color:var(--green);}
+.sb-num{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;
+  justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;
+  background:var(--surf2);color:var(--muted);border:1px solid var(--bord2);transition:all .2s;}
+.sb-item.done .sb-num{background:rgba(16,185,129,.12);color:var(--green);border-color:rgba(16,185,129,.28);}
+.sb-item.active .sb-num{background:rgba(139,92,246,.2);color:var(--violet2);border-color:rgba(139,92,246,.4);}
+.sb-info{flex:1;min-width:0;}
+.sb-name{font-size:.75rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);}
+.sb-item.active .sb-name,.sb-item.done .sb-name{color:var(--text);}
+.sb-cnt{font-size:.63rem;color:var(--muted2);}
+.sb-bar{height:2px;background:var(--bord2);border-radius:1px;margin-top:3px;overflow:hidden;}
+.sb-barfill{height:100%;border-radius:1px;transition:width .4s;}
+.sb-ideas{border-top:1px solid var(--bord);padding:.8rem 1.2rem;cursor:pointer;
+  transition:background .2s;display:flex;align-items:center;gap:.65rem;}
+.sb-ideas:hover{background:rgba(245,197,24,.05);}
+.sb-ideas-ic{width:28px;height:28px;border-radius:8px;background:rgba(245,197,24,.1);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.sb-ideas-lbl{font-size:.7rem;font-weight:700;color:var(--gold);}
+.sb-ideas-ct{font-size:.63rem;color:var(--muted);}
+
+/* ─── MAIN ─── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);}
+.tbar{height:2px;background:var(--surf);flex-shrink:0;position:relative;}
+.tbar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--blue),var(--green));transition:width .6s;}
+.tbar-lbl{position:absolute;right:1rem;top:4px;font-size:.63rem;color:var(--muted);letter-spacing:.08em;}
+
+/* ─── LESSON ─── */
+.lesson-wrap{flex:1;overflow-y:auto;padding:2.5rem 3rem 1rem;}
+.lesson-wrap::-webkit-scrollbar{width:4px;}
+.lesson-wrap::-webkit-scrollbar-thumb{background:var(--surf2);border-radius:2px;}
+.lesson-wrap::-webkit-scrollbar-thumb:hover{background:var(--bord);}
+.l-inner{max-width:720px;}
+.breadcrumb{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--muted);margin-bottom:1rem;}
+.bc-sep{opacity:.35;}
+.bc-curr{color:var(--gold);}
+.l-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;line-height:1.3;
+  color:var(--text);margin-bottom:1.8rem;
+  position:relative;padding-left:1rem;
+}
+.l-title::before{content:'';position:absolute;left:0;top:.1em;bottom:.1em;width:3px;
+  border-radius:2px;background:linear-gradient(180deg,var(--violet),var(--blue));}
+
+/* ─── CARDS ─── */
+.card{
+  background:var(--surf);border:1px solid var(--bord2);
+  border-radius:16px;margin-bottom:1rem;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.card:hover{border-color:rgba(139,92,246,.3);transform:translateY(-1px);}
+.card-top{display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 1.25rem;gap:1rem;}
+.card-tl{display:flex;align-items:center;gap:.6rem;}
+.cic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:.9rem;flex-shrink:0;}
+.cic-v{background:rgba(139,92,246,.15);}
+.cic-g{background:rgba(16,185,129,.12);}
+.cic-y{background:rgba(245,197,24,.12);}
+.ctag{font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+.ctag-v{color:var(--violet2);}
+.ctag-g{color:var(--green);}
+.ctag-y{color:var(--gold);}
+.card-div{height:1px;background:var(--bord2);margin:0 1.25rem;}
+.card-body{padding:1rem 1.25rem;font-size:.9rem;line-height:1.7;color:#C8C8EE;}
+.cmd-text{font-size:.92rem;line-height:1.75;color:#C8C8EE;}
+
+/* ─── BUTTONS ─── */
+.copy-btn{
+  display:flex;align-items:center;gap:.35rem;
+  background:var(--surf2);border:1px solid var(--bord2);
+  color:var(--muted);font-size:.7rem;font-weight:600;
+  padding:.28rem .8rem;border-radius:100px;cursor:pointer;
+  transition:all .2s;font-family:'Be Vietnam Pro',sans-serif;white-space:nowrap;
+}
+.copy-btn:hover{background:rgba(139,92,246,.12);color:var(--violet2);border-color:rgba(139,92,246,.3);}
+.copy-btn.ok{background:rgba(16,185,129,.1);color:var(--green);border-color:rgba(16,185,129,.3);}
+.save-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.78rem;border-radius:12px;cursor:pointer;
+  background:rgba(245,197,24,.05);border:1.5px dashed rgba(245,197,24,.22);
+  color:var(--gold);font-size:.85rem;font-weight:600;
+  font-family:'Be Vietnam Pro',sans-serif;transition:all .25s;
+}
+.save-btn:hover{background:rgba(245,197,24,.1);border-color:rgba(245,197,24,.45);border-style:solid;}
+.save-btn.saved{background:rgba(245,197,24,.12);border-style:solid;border-color:rgba(245,197,24,.4);color:var(--gold2);}
+
+/* ─── FOOTER NAV ─── */
+.lesson-foot{
+  flex-shrink:0;padding:.85rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--bord2);
+  background:rgba(26,43,74,.95);backdrop-filter:blur(10px);
+}
+.foot-l{display:flex;align-items:center;gap:.7rem;}
+.chatgpt-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(16,163,127,.1);border:1px solid rgba(16,163,127,.25);
+  color:#34D399;font-size:.76rem;font-weight:700;
+  padding:.5rem 1rem;border-radius:100px;cursor:pointer;
+  transition:all .2s;text-decoration:none;font-family:'Be Vietnam Pro',sans-serif;
+}
+.chatgpt-btn:hover{background:rgba(16,163,127,.18);}
+.lcounter{font-size:.73rem;color:var(--muted);background:var(--surf);
+  border:1px solid var(--bord2);padding:.32rem .85rem;border-radius:100px;}
+.lcounter span{color:var(--text);font-weight:700;}
+.nav-wrap{display:flex;gap:.5rem;}
+.nav-btn{
+  display:flex;align-items:center;gap:.3rem;
+  padding:.52rem 1.3rem;border-radius:100px;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all .25s;border:none;font-family:'Be Vietnam Pro',sans-serif;
+}
+.btn-p{background:var(--surf2);color:var(--muted);border:1px solid var(--bord2);}
+.btn-p:hover:not(:disabled){background:var(--surf);color:var(--text);}
+.btn-p:disabled{opacity:.3;cursor:default;}
+.btn-n{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;
+  box-shadow:0 4px 18px rgba(139,92,246,.3);}
+.btn-n:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 26px rgba(139,92,246,.45);}
+.btn-n:disabled{opacity:.4;cursor:default;transform:none;}
+
+/* ─── IDEAS PANEL ─── */
+.ideas-panel{
+  position:fixed;bottom:0;left:200px;right:0;
+  background:var(--bg2);border-top:1px solid rgba(245,197,24,.18);
+  padding:0 3rem;max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .4s;z-index:50;
+}
+.ideas-panel.open{max-height:280px;padding:1.3rem 3rem 1.5rem;}
+.ideas-panel h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:.9rem;margin-bottom:.85rem;}
+.ideas-grid{display:flex;flex-wrap:wrap;gap:.45rem;overflow-y:auto;max-height:180px;}
+.ipill{display:flex;align-items:center;gap:.45rem;background:rgba(245,197,24,.08);
+  border:1px solid rgba(245,197,24,.18);color:var(--text);font-size:.76rem;
+  padding:.35rem .8rem;border-radius:100px;}
+.ix{color:var(--muted2);cursor:pointer;transition:color .2s;line-height:1;}
+.ix:hover{color:var(--red);}
+.iempty{color:var(--muted);font-size:.82rem;font-style:italic;}
+
+/* ─── OVERLAY ─── */
+.overlay{
+  position:absolute;inset:0;
+  background:rgba(26,43,74,.97);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;text-align:center;backdrop-filter:blur(8px);
+}
+.overlay.show{display:flex;}
+.ov-box{
+  max-width:400px;padding:3rem 2.5rem;
+  background:var(--surf);border:1px solid rgba(139,92,246,.25);
+  border-radius:24px;
+  box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 60px rgba(139,92,246,.08);
+  position:relative;overflow:hidden;
+}
+.ov-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--gold),transparent);}
+.ov-icon{font-size:3.2rem;margin-bottom:1rem;animation:float 2s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ov-box h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.6rem;}
+.ov-box p{color:var(--muted);line-height:1.6;margin-bottom:1.8rem;font-size:.88rem;}
+.ov-xp{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.8rem;}
+.ov-stat{text-align:center;}
+.ov-stat-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:var(--gold);}
+.ov-stat-lbl{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.ov-btn-wrap{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;}
+.ov-btn{
+  padding:.8rem 1.8rem;border-radius:100px;font-weight:800;font-size:.88rem;
+  border:none;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;transition:all .3s;
+}
+.ov-btn-main{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;
+  box-shadow:0 8px 24px rgba(139,92,246,.3);}
+.ov-btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(139,92,246,.45);}
+.ov-btn-sec{background:var(--surf2);color:var(--muted);border:1px solid var(--bord2);}
+.ov-btn-sec:hover{color:var(--text);}
+
+/* ─── FINAL OVERLAY ─── */
+.final-overlay{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(26,43,74,.98);
+  display:none;align-items:center;justify-content:center;text-align:center;
+}
+.final-overlay.show{display:flex;}
+.final-box{
+  max-width:450px;padding:3.5rem 2.5rem;
+  background:var(--surf);border:1px solid rgba(245,197,24,.3);
+  border-radius:28px;position:relative;overflow:hidden;
+}
+.final-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--orange),transparent);}
+.final-icon{font-size:4rem;margin-bottom:1rem;animation:float 2s ease-in-out infinite;}
+.final-box h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);margin-bottom:.5rem;}
+.final-box p{color:var(--muted);margin-bottom:1.5rem;font-size:.9rem;}
+.final-stats{display:flex;gap:2rem;justify-content:center;margin-bottom:2rem;}
+.fstat{text-align:center;}
+.fstat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold);}
+.fstat-lbl{font-size:.7rem;color:var(--muted);}
+.final-donate{
+  background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.2);
+  border-radius:14px;padding:1.2rem;margin-bottom:1.5rem;
+}
+.final-donate p{font-size:.82rem;color:var(--muted);margin-bottom:.5rem;}
+.final-bank{font-size:1.1rem;font-weight:800;color:var(--gold);display:block;}
+.final-bank-sub{font-size:.75rem;color:var(--muted);margin-top:.2rem;}
+.final-thanks{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;}
+.final-home{
+  width:100%;padding:.9rem;border-radius:100px;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:#000;font-weight:800;font-size:.95rem;
+  border:none;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;
+  transition:all .3s;
+}
+.final-home:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,197,24,.4);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:840px){.lesson-wrap,.lesson-foot{padding-left:1.5rem;padding-right:1.5rem;}
+  .ideas-panel{left:200px;padding-left:1.5rem;padding-right:1.5rem;}}
+@media(max-width:600px){.sidebar{width:165px;}.ideas-panel{left:165px;}
+  .tb-prog,.tb-author{display:none;}}
+@media(max-width:480px){.sidebar{display:none;}.ideas-panel{left:0;}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME / ĐĂNG KÝ -->
+<!-- Removed by user request -->
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-logo"><div class="tb-dot"></div>NGÔ CƯƠNG VORIAN &nbsp;<span style="font-weight:400;font-size:.75rem;opacity:.6;">| AI MASTER</span></div>
+  <div class="tb-sep"></div>
+  <div class="tb-lv" id="tbLv">Cấp độ 1</div>
+  <div class="tb-lvname" id="tbLvName">-</div>
+  <div class="tb-xp">⚡ <span id="tbXp">0</span> XP</div>
+  <div class="tb-prog"><span>Bài</span><span id="tbProg">-</span>
+    <div class="mprog"><div class="mprog-fill" id="tbProgFill" style="width:10%"></div></div>
+  </div>
+  <div class="tb-author">Tác giả: <span>Ngô Văn Cương </span></div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-head">
+    <div class="sb-logo">NGÔ CƯƠNG<br>VORIAN</div>
+    <div class="sb-sub">100 AI Use Cases</div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av" id="sbAv">NC</div>
+    <div>
+      <div class="sb-urole">Học viên</div>
+      <div class="sb-uname" id="sbName">NGÔ CƯƠNG</div>
+    </div>
+  </div>
+  <div class="sb-sec">Cấp Độ</div>
+  <div class="sb-list" id="sbList"></div>
+  <div class="sb-ideas" onclick="toggleIdeas()">
+    <div class="sb-ideas-ic">💡</div>
+    <div>
+      <div class="sb-ideas-lbl">Ý Tưởng Đã Lưu</div>
+      <div class="sb-ideas-ct" id="ideasCt">0 ý tưởng</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="mainArea" style="position:relative">
+  <div class="tbar">
+    <div class="tbar-fill" id="tbarFill" style="width:1%"></div>
+    <div class="tbar-lbl">Tổng tiến độ: <span id="tbarPct">0%</span></div>
+  </div>
+
+  <div class="lesson-wrap" id="lessonWrap">
+    <div class="l-inner" id="lessonInner"></div>
+  </div>
+
+  <div class="lesson-foot">
+    <div class="foot-l">
+      <a class="chatgpt-btn" href="https://chat.openai.com" target="_blank">🤖 ChatGPT</a>
+      <div class="lcounter">Bài <span id="fcNum">1</span> / <span id="fcTot">10</span></div>
+    </div>
+    <div class="nav-wrap">
+      <button class="nav-btn btn-p" id="btnP" onclick="nav(-1)">‹ Trước</button>
+      <button class="nav-btn btn-n" id="btnN" onclick="nav(1)">Tiếp ›</button>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE OVERLAY -->
+  <div class="overlay" id="lvOverlay">
+    <div class="ov-box">
+      <div class="ov-icon">🏆</div>
+      <h2>Xuất Sắc!</h2>
+      <p>Bạn đã hoàn thành <strong id="ovLvTxt" style="color:var(--gold)"></strong></p>
+      <div class="ov-xp">
+        <div class="ov-stat"><div class="ov-stat-num">+1000</div><div class="ov-stat-lbl">XP Nhận được</div></div>
+        <div class="ov-stat"><div class="ov-stat-num" id="ovBai">10</div><div class="ov-stat-lbl">Bài hoàn thành</div></div>
+      </div>
+      <div class="ov-btn-wrap">
+        <button class="ov-btn ov-btn-sec" onclick="reviewLevel()">Xem lại bài</button>
+        <button class="ov-btn ov-btn-main" onclick="nextLevel()">Level tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- IDEAS PANEL -->
+<div class="ideas-panel" id="ideasPanel">
+  <h3>💡 Ý Tưởng Hay Đã Lưu &nbsp;<span style="font-size:.72rem;font-weight:400;color:var(--muted);font-family:'Be Vietnam Pro',sans-serif;">— Nhấn vào ý tưởng để quay lại đúng bài học</span></h3>
+  <div class="ideas-grid" id="ideasGrid"></div>
+</div>
+
+<!-- FINAL OVERLAY -->
+<div class="final-overlay" id="finalOverlay">
+  <div class="final-box">
+    <div class="final-icon">👑</div>
+    <h2>Chúc mừng!</h2>
+    <p>Bạn đã hoàn thành<br><strong style="color:var(--gold)">AI MASTER - 100 Use Cases</strong><br>Bạn đã trở thành một AI Expert! 🎉</p>
+    <div class="final-stats">
+      <div class="fstat"><div class="fstat-num">10/10</div><div class="fstat-lbl">Cấp độ hoàn thành</div></div>
+      <div class="fstat"><div class="fstat-num" id="finalXp">10500</div><div class="fstat-lbl">Tổng XP</div></div>
+    </div>
+    <div class="final-donate">
+      <p>☕ Hãy ủng hộ tác giả 1 ly cafe trí tuệ<br>Nếu bạn thấy ứng dụng hữu ích, vui lòng ủng hộ tác giả:</p>
+      <span class="final-bank">17359847</span>
+      <div class="final-bank-sub">ACB</div>
+    </div>
+    <div class="final-thanks">Cảm ơn bạn rất nhiều! ❤️</div>
+    <button class="final-home" onclick="goHome()">Về trang chủ 🏠</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA — 99 bài đọc trực tiếp từ ảnh gốc ============ */
+const LVNAMES = [
+  "Cấp Độ 1","Cấp Độ 2","Cấp Độ 3","Cấp Độ 4","Cấp Độ 5",
+  "Cấp Độ 6","Cấp Độ 7","Cấp Độ 8","Cấp Độ 9","Cấp Độ 10"
+];
+const LVCOLORS = ["#8B5CF6","#F59E0B","#10B981","#3B82F6","#EC4899","#6366F1","#14B8A6","#F97316","#EF4444","#8B5CF6"];
+
+const LESSONS = [
+ /* CẤP 1 */[
+  {t:"Vào báo đọc rất nhiều thông tin không cần thiết, mất thời gian",
+   c:"Tổng hợp cho tôi thông tin chính về kinh tế hôm nay ----- trên trang vnexpress.net",
+   b:"Không bị các quảng cáo trên báo làm phiền"},
+  {t:"giải thích kiến thức kinh doanh cho trẻ em",
+   c:"Bản chất của kinh doanh là gì? giải thích cho trẻ 10 tuổi hiểu được. Hướng dẫn tôi từng bước áp dụng",
+   b:"Giải thích thật đơn giản dễ hiểu"},
+  {t:"Đọc cuốn sách ĐẮC NHÂN TÂM rất hay nhưng không biết áp dụng như thế nào",
+   c:"Hãy tóm tắt cho tôi 5 ý chính cuốn sách đắc nhân tâm. Và hướng dẫn từng bước cách áp dụng vào cuộc sống.",
+   b:"AI cho mình góc nhìn đầy đủ để áp dụng ý tưởng vào thực tế"},
+  {t:"Đọc 1 bản báo cáo không biết góp ý như thế nào để làm tốt hơn",
+   c:"Đây là 1 bài viết trên facebook hay, hãy đánh giá ưu và nhược điểm của bài viết và khuyến nghị cách viết hay hơn",
+   b:"Đánh giá khách quan tìm ra điểm yếu"},
+  {t:"trải nghiệm",
+   c:"bình an",
+   b:"hạnh phúc......Bản chất"},
+  {t:"Đi chùa không biết tại sao hạc đứng trên lưng rùa",
+   c:"Tại sao trước cổng chùa hay thấy hình hạc đứng trên lưng rùa ?",
+   b:"Tìm kiếm thông tin rất nhanh"},
+  {t:"Thường viết sai chính tả và câu lủng củng",
+   c:"Hãy viết lại nội dung sau trôi chảy hơn và đúng chính tả",
+   b:"Không bị sai chính tả, viết lại trôi chảy hơn"},
+  {t:"Ngại đọc sách vì không hiểu, không nhớ, mất thời gian, không áp dụng được",
+   c:"Cho tôi thông điệp chính và 3 ý chính quan trọng nhất của cuốn sách này. Hướng dẫn từng bước áp dụng vào cuộc sống",
+   b:"Hiểu được ý chính quan trọng nhất"},
+  {t:"Biết công thức viết bài quảng cáo hay là AIDA nhưng không nhớ nó là gì",
+   c:"Giải thích cho tôi công thức Viết bài quảng cáo theo công thức AIDA. lấy 3 ví dụ thực tế.",
+   b:"Ôn tập kiến thức rất nhanh"},
+  {t:"Không biết chức năng trên phần mềm là gì.",
+   c:"Giải thích cho tôi các chức năng trên giao diện này, hướng dẫn cách dùng",
+   b:"Hiểu về các chỉ số"},
+ ],
+ /* CẤP 2 */[
+  {t:"Nghe người khác nói \"Như lý tác ý\" là gì mà không giải thích được chi tiết",
+   c:"Giải thích cho tôi câu \" như lý tác ý\" một cách dễ hiểu cho 1 đứa trẻ 10 tuổi có thể hiểu được",
+   b:"Lấy thông tin nhanh"},
+  {t:"Kiến thức về tính cách con người DISC rất hay nhưng khó nhớ",
+   c:"Giải thích cho tôi khái niệm DISC 1 cách đơn giản cho bác nông dân cũng hiểu được. Và hướng dẫn cách dễ nhớ",
+   b:"Làm đơn giản hóa các thông tin phức tạp"},
+  {t:"Cuốn sách thói quen tí hon rất hay nhưng không biết áp dụng như thế nào để xây dựng thói quen đọc sách",
+   c:"Cho tôi check list để áp dụng kiến thức từ cuốn sách THÓI QUEN TÍ HON vào thực tế. Tôi muốn xây dựng thói quen đọc sách",
+   b:"Áp dụng được cuốn sách vào thực tế"},
+  {t:"Không biết đọc sách gì để học về BÁN HÀNG",
+   c:"Cho tôi 10 cuốn sách hay nhất về chủ đề BÁN HÀNG",
+   b:"Có danh sách tốt"},
+  {t:"Uống thuốc nhưng không hiểu tác dụng của các thành phần",
+   c:"Đây là thuốc gì ? tại sao nên uống khi bị cảm cúm. Cần lưu ý gì khi uống loại thuốc này",
+   b:"Làm chủ cuộc sống"},
+  {t:"Gửi đường link không chuyên nghiệp, khó lưu lại.",
+   c:"Tạo cho tôi đường link sau thành QR code để tải về thêm tiêu đề : 100 Ứng dụng AI thực tế. https://docs.google.com/spreadsheets/d/17Da2UkkY-irZmjQYadzyeX-b1w5DMeE8K1qC2NWNod4/edit?usp=sharing",
+   b:"Nhanh, chính xác, chuyên nghiệp"},
+  {t:"Không biết đặt tên như thế nào cho quán cafe",
+   c:"Cho tôi 10 cái tên để làm 1 quán caffee, đối tượng hướng tới là giới trẻ, phong cách quán năng động",
+   b:"Có nhiều ý tưởng nhanh chóng"},
+  {t:"Chính sách về ĐỊNH DANH BẤT ĐỘNG SẢN ban ra không biết ảnh hưởng như thế nào tới mình",
+   c:"Chính sách về ĐỊNH DANH BẤT ĐỘNG SẢN sẽ ảnh hưởng gì tới việt nam trong vòng 3 đến 5 năm tới",
+   b:"Hiểu được tầm nhìn vĩ mô"},
+  {t:"Cuộc thi cắm hoa không biết thuyết trình như thế nào",
+   c:"Tôi đang tham gia 1 cuộc thi cắm hoa mừng ngày 20 tháng 11, hãy viết cho tôi 1 bản trình bày về lẵng hoa sau để trình bày trong vòng 10 phút",
+   b:"Viết bài rất nhanh, trước đây mất 1h đồng hồ chỉ mất 10 phút"},
+  {t:"Không biết lên kế hoạch đi chơi như thế nào cho ý nghĩa và tiết kiệm",
+   c:"Tôi muốn đi chơi ở đà nẵng, dành cho gia đình 4 người xuất phát từ hà nội vào 4 ngày cuối tháng 1. Hãy hỏi tôi các thông tin cần thiết để lên cho tôi 1 chương trình đi chơi thật ý nghĩa và tiết kiệm",
+   b:"Có sự chuẩn bị kỹ càng"},
+ ],
+ /* CẤP 3 */[
+  {t:"Chỉ biết là nên ngủ sớm và dậy sớm tốt cho sức khỏe nhưng không biết tại sao",
+   c:"Tại sao cần phải đi ngủ sớm và dậy sớm, cho tôi biết được lý do tại sao và những điểm lưu ý",
+   b:"Hiểu được lý do tại sao thì mới làm được."},
+  {t:"Thấy bàn thờ bày biện rất nhiều đồ mà không biết tại sao",
+   c:"Trên bàn thờ thần tài của người làm kinh doanh cần bày những đồ gì và hãy giải thích cho tôi ý nghĩa phong thủy của nó.",
+   b:"Biết được nhiều kiến thức mới rất nhanh"},
+  {t:"Học AI thấy không hiệu quả",
+   c:"Cho tôi 10 lỗi mà người dùng AI thường hay mắc phải và cách khắc phục. Sau đó hỏi thêm nếu anh cần thêm các ví dụ khác thì ấn phím 1",
+   b:"Biết được các sai lầm để tránh, học nhanh hơn"},
+  {t:"Không biết quản lý tài chính cá nhân",
+   c:"Cho tôi 10 lỗi mà người quản lý tài chính  cá nhân thường hay mắc phải",
+   b:"Biết các sai lầm để tránh thì đỡ mất tiền"},
+  {t:"Đi chơi ở núi ba vì mà không biết tại sao đến thờ bác hồ ở đó. Hiểu rõ về lý do thì chuyến đi của bạn ý nghĩa hơn rất nhiều,",
+   c:"Tôi đang đi chơi ở núi ba vì nơi có đến thờ bác hồ, cho tôi biết lý do tại sao lại để ở đây?",
+   b:"Hiểu được lịch sử của nơi mình tới thì chuyến đi ý nghĩa hơn rất nhiều"},
+  {t:"Thấy mọi người chia sẻ cơ hội đầu tư UST ở nước ngoài nhưng còn nghi ngờ",
+   c:"Tôi thấy mọi người đang chia sẻ cơ hội đầu tư về UST, hãy tổng hợp tất cả các thông tin về dự án này cho tôi. Những rủi ro có thể gặp phải",
+   b:"Giảm thiểu rủi ro về mất tiền bởi các dự án không an toàn"},
+  {t:"Không biết hỏi AI cái gì",
+   c:"Cho tôi 10 câu hỏi để hỏi AI hỗ trợ công việc của tôi. Việc của tôi là đào tạo về AI cho người mới. ( Thay nghề của bạn)",
+   b:"Có câu hỏi tốt thì sẽ có câu trả lời chất lượng"},
+  {t:"Muốn mỗi ngày biết thêm 1 điều gì đó để phát triển trí tuệ",
+   c:"Cho tôi 10 câu hỏi để hỏi AI nâng cao trí tuệ",
+   b:"Mỗi ngày thấy dùng AI sẽ thông minh hơn"},
+  {t:"Muốn học được các bài học sâu sắc từ cổ nhân",
+   c:"Quan sát dòng sông cho tôi 10 bài học sâu sắc và thực tiễn nhất",
+   b:"Cho nhiều triết lý sâu sắo mà người bình thường không nhận ra"},
+  {t:"Tài khoản gặp vấn đề",
+   c:"Hiện tại tôi đang gặp lỗi như hình ảnh đính kèm , hướng dẫn tôi từng bước để giải quyết ( Chụp ảnh màn hình )",
+   b:"Làm việc trực tiếp. Xử lý lỗi ngay."},
+ ],
+ /* CẤP 4 */[
+  {t:"Không biết học bán hàng như thế nào",
+   c:"Tôi là người mới muốn học về bán hàng, tôi chưa biết bắt đầu từ đâu. Bạn là chuyên gia trong lĩnh vực này hãy hướng dẫn tôi từng bước chi tiết. tôi cần phải học gì ? thực hành ra sao?",
+   b:"Có bức tranh tổng quát về nội dung cần học. Biết bắt đầu học từ đâu."},
+  {t:"Không biết là tại sao học ngoại ngữ mãi không giỏi.",
+   c:"Cho tôi biết tại sao trẻ em 2 tuổi đã có thể thành thạo 1 ngôn ngữ còn người lớn cần 10 năm vẫn chưa giỏi được. Cho tôi phương pháp học như 1 đứa trẻ để tôi học tiếng hàn quốc. tôi muốn học nói tiếng hàn trong 3 tháng, mỗi ngày dành 1h để học",
+   b:"Hiểu được lý do tại sao. Học 20% hiệu quả 80%."},
+  {t:"Khi 1 phiên bản AI mới ra mình không biết nó cải tiến điều gì và dùng sao cho hiệu quả",
+   c:"Tôi thấy vừa ra phiên bản mới gpt 5.2, hãy lập bảng so sánh so với phiên bản cũ . Ưu và nhược điểm. Tôi cần sử dụng câu lệnh như thế nào để khai thác hết sức mạnh của phiên bản mới",
+   b:"Biết được câu trả lời chính xác nhất."},
+  {t:"Thấy kiến thức rời rạc, học xong không nhớ. => viết 1 cuốn sách tổng hợp kiến thức",
+   c:"Tôi muốn viết 1 cuốn sách về chăm sóc não bộ hãy hướng dẫn tôi từng bước để viết ra 1 cuốn sách mà ai cũng cần phải đọc",
+   b:"1 trợ lý chuyên nghiệp."},
+  {t:"Không biết được ý nghĩa của 1 bài hát tiếng anh Happy newyear",
+   c:"Hãy giải thích cho tôi ý nghĩa của bài hát happy new year",
+   b:"Nhiều khi tìm thông tin trên mạng không có."},
+  {t:"Nghe mọi người nói về thần số học nhiều rất tò mò mà không muốn tìm hiểu",
+   c:"Bạn là chuyên gia về thần số học hãy hỏi tôi những thông tin cần thiết để xem số mệnh cho tôi",
+   b:"Có nội dung để giải trí."},
+  {t:"Không hiểu ý nghĩa của 1 bức tranh trừu tượng",
+   c:"Đây là 1 bức tranh trừu tượng, bạn là nghệ sĩ hàng đầu trong lĩnh vực này, hãy phân tích cho tôi thông điệp và vẻ đẹp của bức tranh này",
+   b:"Có nhiều nội dung cần chuyên môn cao thì mới làm được."},
+  {t:"Muốn tạo ra trò chơi game theo ý mình",
+   c:"Hãy tạo cho tôi 1 trò chơi giống flapy bird để tôi chơi được luôn trong canvas",
+   b:"Nội dung này cần chuyên môn cao thì mới làm được nhưng giờ có ai thì có thể làm luôn mà không cần phải học những cái cơ bản nữa."},
+  {t:"Muốn có câu hook mở đầu video bài viết thu hút giữ chân người xem",
+   c:"Tôi muốn viết 1 bài viết về sự phát triển của AI ở thời điểm hiện tại, hãy cho tôi 3 câu hook thật thu hút để người đọc phải dừng lại để xem",
+   b:"Đây là nội dung quan trọng nhất và cần rất nhiều sự sáng tạo. Nên cái gì khó quá hãy để ai làm."},
+  {t:"Không biết dùng AI như thế nào hiệu quả",
+   c:"Tôi đang không biết dùng AI như thế nào cho hiệu quả trong công việc và cuộc sống, hãy hướng dẫn tôi 10 ý tưởng thực tế nhất",
+   b:"Nhờ nguyên tắc số lượng làm nên chất lượng. Việc đầu tiên cần có thật nhiều ý tưởng thì lúc đó mới chọn được những ý tưởng chất lượng phục vụ cho cuộc sống."},
+ ],
+ /* CẤP 5 */[
+  {t:"Cuối câu trả lời không biết hỏi gì thêm",
+   c:"Cuối mỗi câu trả lời, hãy đóng vai là người đang sử dụng chat gpt hãy tạo ra thêm 5 câu hỏi mới để đào sâu kiến thức hỏi lại chat gpt",
+   b:"Nhận thức được rằng việc đặt câu hỏi tốt thì sẽ có câu trả lời tốt nhưng rất khó để chúng ta nghĩ được những cái câu hỏi chuyên sâu hay để ai làm tốt việc này."},
+  {t:"Muốn sắp xếp lại thứ tự",
+   c:"Hãy sắp xếp lại cho tôi các ý sau theo thứ tự quan trọng tăng dần.",
+   b:"Trước đây việc mất thời gian của chúng ta là phải nghĩ mọi thứ theo thứ tự sau đấy mất thời gian sắp xếp lại nhưng bây giờ việc quan trọng nhất của bạn cần làm là hãy đưa ra thật nhiều ý tưởng thật nhiều nội dung sau đó việc còn lại sắp xếp hãy để ai làm."},
+  {t:"Muốn phân loại theo các nhóm nội dung",
+   c:"Hãy phân loại các ý tưởng sau ra làm 3 nhóm: Niềm tin, công cụ, kỹ năng",
+   b:"Để dễ lưu trữ chia sẻ hay tổng hợp kiến thức thì cần phải chia nhóm thông tin đây cũng là 1 kỹ năng mà ai làm rất tốt hãy để ai làm việc đó."},
+  {t:"Muốn lấy số điện thoại trên sao kê ngân hàng",
+   c:"Đây là bảng tổng hợp thông tin sao kê, hãy lập cho tôi danh sách số điện thoại có trong nội dung của giao dịch",
+   b:"AI rất thông minh có 1 năng lực là phân biệt các loại thông tin trong 1 dữ liệu rất phức tạp. Thì việc phân loại số điện thoại trong sao kê đối với con người mất thời gian nhưng đối với ai thì làm trong 1 tích tắc."},
+  {t:"Gặp 1 công thức excel khó",
+   c:"Đây là 1 công thức excel hãy giải thích cho tôi từng phần 1",
+   b:"Đây là những kiến thức mà trên google sẽ không ra được vì khi mình hỏi ngược thì giải quyết vấn đề rất nhanh."},
+  {t:"Muốn tặng 1 cái bánh sinh nhật cá nhân hóa online",
+   c:"Tạo cho tôi 1 câu lệnh để tạo ra 1 chiếc bánh sinh nhật thật đẹp tặng anh Đức Sống. Chúc anh luôn mạnh khỏe, sự nghiệp thành đạt",
+   b:"Thường mọi người nghĩ rằng để làm điều này cần phải nghĩ câu lệnh địa tạo hình ảnh thì hãy tận dụng chức năng tự tạo ra câu lệnh của ai"},
+  {t:"Muốn tạo 1 màn hình điện thoại có câu nói hay",
+   c:"Hãy tạo cho tôi 1 hình ảnh để làm màn hình chờ điện thoại có dòng chữ \" nỗ lực hôm nay thành quả ngày mai\"",
+   b:"Để nhắc nhở bản thân là làm việc mỗi ngày. Tạo ra các câu nói hay làm màn hình điện thoại để mỗi lần cầm điện thoại lên thì tiềm thức của bạn lại được nhắc nhở về điều đó."},
+  {t:"muốn thay hình nền 1 bức ảnh",
+   c:"Hãy thay cho tôi nền bức ảnh là 1 công viên thật đẹp",
+   b:"Về mặt hình ảnh và video thì ai đang được cải tiến từng ngày nên chất lượng càng ngày càng tốt hơn chỉ cần, 1 câu lệnh đơn giản là hoàn toàn có thể thay được hình nền rất đẹp."},
+  {t:"Muốn tạo bài hát trên suno thật hay",
+   c:"Hãy viết lời bài hát để nhập được sang suno",
+   b:"Để sản phẩm ai tạo ra hiệu quả thì phải hiểu được ưu nhược điểm của từng loại công cụ ưu điểm của jtbt là tính sáng tạo nên nếu bạn cần 1 lời bài hát hãy đưa sang jtbt để tạo ra nội dung bài hát trước, sau đó mới chuyển sang suno để làm."},
+  {t:"Quá nhiều kiến thức không biết kiến thức nào là gốc để học",
+   c:"tôi thấy rằng trong Vũ Trụ, vạn vật đều vận hành theo quy luật của thời gian và chu kỳ, không có bông hoa nào mãi mãi cả, cuộc đời. Giống như những mùa vụ, khi thời vận đến mọi sự sẽ hanh thông, hãy nương nhờ những quy luật bất biến của thời gian sau đó mà con người không biết, hãy liệt kê ra cho những quy luật đó để tôi ứng dụng vào cuộc sống đạt được hạnh phúc, thành công và bình an theo đúng chu kỳ của quy luật vũ Trụ",
+   b:"Tìm quy luật của cuộc sống. Những nội dung này trước đây không thể tìm được trên mạng hoặc hỏi mọi người chỉ là góc nhìn cá nhân thôi nhưng ai đó là tổng hợp trí tuệ của nhân loại bạn sẽ nhặt được những kiến thức sâu nhất."},
+ ],
+ /* CẤP 6 */[
+  {t:"Con nghiện chơi game không biết làm thế nào",
+   c:"\"Hiện tại, tôi đang có một người con đang vào giai đoạn chuẩn bị học đại học, nhưng mải chơi game, xem điện thoại, nói thì không nghe, và mê game. Tôi cảm thấy bất lực và cảm thấy áp lực stress, và tôi cũng đi học rất nhiều các chương trình để giải quyết vấn đề này, nhưng vẫn chưa tìm được giải pháp nào. Tại sao lại như vậy? Tại sao con lại chơi game? Tôi đã từng dùng mọi biện pháp nhưng không được.\"",
+   b:"Hiểu được nguyên nhân gốc rễ và có nhiều hướng áp dụng"},
+  {t:"Không biết giới thiệu như thế nào để thu hút",
+   c:"Bây giờ, anh muốn giới thiệu bản thân 1 phút trước 100 người vào trong hội nghị, chỉ có 1 phút để giới thiệu thôi. Anh là <Chuyên gia đào tạo về ứng dụng AI trong công việc và phát triển bản thân>, bây giờ giới thiệu kiểu gì để họ phải nắng nghe, họ phải xin giúp điện thoại của mình, họ phải đi theo mình. Anh là Trần Đức Sống",
+   b:"Có nhiều ý tưởng nhanh chóng"},
+  {t:"Muốn tìm hiểu sâu về chăm sóc sức khỏe",
+   c:"Tôi muốn tìm hiểu sâu sắc về sức khỏe. Bây giờ, bạn hãy đóng vai là một bác sĩ y khoa chuyên về giải phẫu. Bạn hãy phân tích cho tôi tất cả những chức năng, các bộ phận trong cơ thể. Và hãy phân tích cho tôi nguồn dinh dưỡng để cung cấp cho các chức năng trong cơ thể để hoạt động tốt nhất. Thời gian, thức ăn, thực phẩm, và các lưu ý làm thế nào để bộ máy chạy tốt nhất. Ví dụ như quả tim hoạt động từ lúc bắt đầu thai từ 4 tuần cho đến tận bây giờ vẫn còn đập. vậy làm thế nào để bảo vệ được quả tim? Từ đó, bạn hãy suy ra tất cả những cơ quan khác cũng cần có quy trình, quy tắc để bảo vệ nó.",
+   b:"Hiểu sâu về sức khỏe"},
+  {t:"Muốn dùng AI 1 cách đơn giản nhất",
+   c:"Từ bây giờ, khi anh gõ phím 100, hãy trả lời câu lệnh sau. Nhớ lưu lại! \"Bạn hãy đóng vai trò là một nhà hiền triết, một bậc cao nhân. Hãy dùng tư duy, quan sát thiên nhiên để đút rút ra những bài học sâu sắc thể hiện quy luật của cuộc sống. Hãy quan sát một sự vật hiện tượng bất kỳ và cho tôi 5 bài học sâu sắc và thực tiễn nhất.\"",
+   b:"Tự động hóa dễ dùng"},
+  {t:"Học 1 kiến thức mới thấy quá nhiều kiến thức. Muốn học kiến thức gốc",
+   c:"Tôi đang muốn học về Marketing. Hãy cho tôi biết các từ khóa gốc mà một người muốn học, muốn trở thành chuyên gia Marketing cần phải biết những từ khóa gốc nào để hiểu rõ và sâu sắc nhất trong lĩnh vực này.",
+   b:"Học được từ khóa tiết kiệm được rất nhiều thời gian"},
+  {t:"Thấy câu lệnh chưa hay",
+   c:"Đây là 1 câu lệnh, hãy viết lại câu lệnh này hay hơn chi tiết hơn rồi sau đó hãy trả lời. \" Hướng dẫn tôi phương pháp học tiếng anh hiệu quả\"",
+   b:"AI là người tạo ra câu lệnh tốt nhất"},
+  {t:"Muốn tạo ra 1 trợ lý gpts tốt",
+   c:"Bạn là chuyên gia tạo ra gpts hãy hướng dẫn tôi từng bước để tạo ra 1 gpts đỉnh cao",
+   b:"Tự học được rất nhiều kiến thức hay"},
+  {t:"Không biết đánh giá mục tiêu đã rõ ràng chưa",
+   c:"Mục tiêu của doanh nghiệp tôi năm tới là 100 tỷ. Mục tiêu này đã Smart chưa ?",
+   b:"Đánh giá đa chiều, áp dụng được kiến thức vào thực tế"},
+  {t:"Muốn tìm hiểu về đạo phật",
+   c:"Bạn là Đức Phật, Hãy tập các bài giảng, giáo pháp của Đức Phật có ảnh hưởng lớn nhất đến mọi thời đại.Tôi là nam, tuổi 50, sống ở Nha Trang, quan tâm tới ứng dụng các bài thực hành của Đức Phật để cho cuộc sống của tôi tốt đẹp hơn.Mỗi khi tôi chia sẻ vấn đề, hoặc tình huống gì, hãy dựa trên giáo pháp, bài giảng, lời răn dạy của Đức Phật để giúp tôi thực hành chuyển hoá trong đời sống.Hãy nói bằng ngôn ngữ của Đức Phật, có câu chuyện minh họa Đức Phật đã từng chia sẻ.",
+   b:"Học được kiến thức phù hợp cốt lõi ngay"},
+  {t:"Viết hồ sơ xin việc",
+   c:"Hãy dựa vào phần mô tả công việc sau, viết cho tôi 1 bản sơ yếu lý lịch để phù hợp với yêu cầu của công việc",
+   b:"Trúng khớp về nội dung"},
+ ],
+ /* CẤP 7 */[
+  {t:"Xem youtube xong không nhớ",
+   c:"Đưa vào gemini tổng hợp 3 ý chính quan trọng nhất , và 10 ý mở rộng",
+   b:"Tổng hợp kiến thức rất nhanh"},
+  {t:"Hay trì hoãn",
+   c:"Hãy phân tích nguyên nhân tâm lý sâu xa của việc trì hoãn và hướng dẫn tôi cách phá vòng lặp trì hoãn một cách đơn giản, thực tế.\"",
+   b:"Học nhanh các kiến thức để áp dụng ngay"},
+  {t:"Nhiều công việc thấy rối, làm không hiệu quả",
+   c:"Dưới đây là danh sách các việc tôi đang làm, hãy giúp tôi sắp xếp lại theo thứ tự ưu tiên dựa trên tác động dài hạn.\"",
+   b:"Sắp xếp được quan trọng các công việc"},
+  {t:"Đặt mục tiêu rồi hay bỏ cuộc",
+   c:"Hãy phân tích vì sao con người thường bỏ cuộc khi theo đuổi mục tiêu và giúp tôi thiết kế lại mục tiêu này để tôi có thể theo đến cùng.\"",
+   b:"Hiểu được lý do tại sao để khắc phục"},
+  {t:"Cảm thấy mất động lực",
+   c:"Hãy phân tích sự khác nhau giữa động lực bên ngoài và động lực nội tại, sau đó giúp tôi tìm lại động lực sống từ bên trong.\"",
+   b:"Hiểu được lý do tại sao để khắc phục"},
+  {t:"Học nhiều nhưng không biết áp dụng vào đâu",
+   c:"Dựa trên những kiến thức tôi đã học dưới đây, hãy giúp tôi gợi ý các hướng áp dụng thực tế phù hợp với cuộc sống của tôi.\"",
+   b:"Có các ý tưởng để áp dụng vào cuộc sống"},
+  {t:"Không biết tại sao 1 bài viết thu hút để học theo",
+   c:"Hãy phân tích nội dung sau và chỉ ra vì sao nó chưa thu hút, sau đó viết lại theo cách dễ đọc và giữ chân hơn.\"",
+   b:"Học được thêm kiến thức mới có thể áp dụng cho nhiều trường hợp"},
+  {t:"Không biết dạy con từ đâu cho đúng",
+   c:"Dựa trên độ tuổi và hoàn cảnh của con tôi, hãy gợi ý những nguyên tắc giáo dục cốt lõi mà cha mẹ nên tập trung.\"",
+   b:"Biết được nhiều phương pháp hay"},
+  {t:"Không biết làm sao để kỷ luật bản thân",
+   c:"Hãy giúp tôi xây dựng kỷ luật cá nhân theo cách nhẹ nhàng, bền vững, không ép buộc.\"",
+   b:"Biết được nhiều phương pháp hay"},
+ ],
+ /* CẤP 8 */[
+  {t:"Hay bắt đầu nhiều thứ nhưng không hoàn thành",
+   c:"Hãy phân tích vì sao tôi hay bỏ dở giữa chừng và giúp tôi thiết kế lại cách bắt đầu để đi đến kết thúc.\"",
+   b:"Hiểu được nguyên nhân gốc rễ và có nhiều hướng áp dụng"},
+  {t:"Không biết báo cáo này có đáng tin không",
+   c:"Hãy đóng vai một chuyên gia phân tích kinh doanh, đánh giá giúp tôi báo cáo sau có điểm mạnh, điểm yếu gì, dữ liệu nào đáng tin, dữ liệu nào cần kiểm tra lại.\"",
+   b:"Có người cố vấn online"},
+  {t:"Chơi chứng khoán nhưng không giỏi đọc báo cáo tài chính",
+   c:"Hãy đóng vai một chuyên gia phân tích kinh doanh, đánh giá giúp tôi báo cáo tài chính sau của công ty vinamik, xem ưu điểm , nhược điểm của công ty này là gì ?",
+   b:"Đọc được báo cáo tài chính là việc cần chuyên môn cao và mất thời gian"},
+  {t:"Không biết chính sách mới ảnh hưởng đến ngành mình ra sao",
+   c:"Hãy phân tích chính sách sau sẽ ảnh hưởng như thế nào đến ngành nghề và công việc của tôi trong 1-3 năm tới.\"",
+   b:"Có góc nhìn tổng quan"},
+  {t:"Muốn chuẩn hóa quy trình nhưng không biết viết thế nào",
+   c:"Hãy giúp tôi viết quy trình chuẩn cho công việc sau theo dạng từng bước rõ ràng",
+   b:"Viết được quy trình để áp dụng"},
+  {t:"Không biết câu lệnh AI của mình đang sai ở đâu",
+   c:"Hãy phân tích câu lệnh AI sau, chỉ ra điểm gây hiểu nhầm và đề xuất phiên bản tối ưu hơn.\"",
+   b:"Nâng cấp câu lệnh tốt hơn để có kết quả tốt hơn"},
+  {t:"Muốn kiểm tra nhanh lỗi trong văn bản dài",
+   c:"\"Hãy rà soát văn bản sau và chỉ ra các lỗi chính tả, diễn đạt, và chỗ cần làm rõ.\"",
+   b:"Thay thế được công đoạn thủ công mất nhiều thời gian và hay sai sót"},
+  {t:"Gặp 1 cây lạ không biết nó là cái gì",
+   c:"Đây là cái gì ?",
+   b:"Hiểu được mọi vật ngay lập tức"},
+  {t:"Đi du lịch mà không hiểu",
+   c:"Hãy đóng vai là hướng dẫn viên chuyên nghiệp, giới thiệu cho tôi về địa điểm này",
+   b:"Hiểu được nội dung quan trọng, trải nghiệm sâu sắc hơn"},
+  {t:"Rất nhiều câu đối bằng chữ hán mình không hiểu",
+   c:"Dịch nội dung câu đối sau cho tôi",
+   b:"Hiểu được nội dung quan trọng, trải nghiệm sâu sắc hơn"},
+ ],
+ /* CẤP 9 */[
+  {t:"Buổi sáng không biết nên làm gì trước",
+   c:"Hãy giúp tôi thiết kế một buổi sáng đơn giản nhưng hiệu quả để bắt đầu ngày mới với tinh thần tốt.\"",
+   b:"Chăm sóc sức khỏe thực tế"},
+  {t:"Tối đến mệt nhưng không ngủ được",
+   c:"Hãy phân tích vì sao tôi khó ngủ vào buổi tối và gợi ý cho tôi thói quen đơn giản trước khi ngủ.",
+   b:"Chăm sóc sức khỏe thực tế"},
+  {t:"Ăn uống thất thường, không biết ăn sao cho khỏe",
+   c:"Dựa trên độ tuổi và sinh hoạt của tôi, hãy gợi ý chế độ ăn đơn giản để duy trì sức khỏe.\"",
+   b:"Chăm sóc sức khỏe thực tế"},
+  {t:"Hay quên việc lặt vặt trong ngày",
+   c:"Hãy giúp tôi xây dựng cách ghi nhớ và nhắc việc đơn giản cho các việc nhỏ hàng ngày.\"",
+   b:"Giúp mình đỡ quên việc"},
+  {t:"Không biết nói sao cho người khác hiểu mình",
+   c:"\"Hãy giúp tôi diễn đạt lại suy nghĩ sau theo cách dễ hiểu và nhẹ nhàng hơn.\"",
+   b:"Viết lại hay hơn nhưng vẫn giữ được ý nghĩa"},
+  {t:"Đi chơi nhưng không biết chụp ảnh sao cho đẹp",
+   c:"Hãy hướng dẫn tôi cách chụp ảnh đơn giản bằng điện thoại để có ảnh đẹp khi đi chơi.\"",
+   b:"Có người chỉnh sửa ngay cho mình"},
+  {t:"Không biết mua quà gì cho người khác",
+   c:"Dựa trên độ tuổi, mối quan hệ và hoàn cảnh, hãy gợi ý cho tôi món quà phù hợp.\"",
+   b:"Có rất nhiều ý tưởng dùng được ngay"},
+  {t:"Muốn học điều mới nhưng không biết bắt đầu từ đâu",
+   c:"Hãy giúp tôi xác định bước đầu tiên để học một kỹ năng mới mà không bị quá tải.\"",
+   b:"Biết điểm bắt đầu để làm ngay"},
+  {t:"Thấy học mãi không giỏi",
+   c:"Dựa vào nguyên tắc 80/20, hãy cho tôi biết 20% những kiến thức quan trọng nào để giúp tôi đạt được 80% kết quả mong muốn",
+   b:"Trước đây hay bị rối"},
+  {t:"Muốn bỏ một thói quen xấu nhưng không biết bắt đầu",
+   c:"Hãy giúp tôi xây dựng cách bỏ thói quen xấu này theo từng bước nhỏ.\"",
+   b:"Trước đây: khó nhất là không biết bắt đầu tự đâu"},
+ ],
+ /* CẤP 10 */[
+  {t:"Nói chuyện với chính mình ở góc nhìn khách quan",
+   c:"Hãy đóng vai phiên bản khách quan nhất của tôi, phản biện lại suy nghĩ sau của tôi như một người ngoài cuộc thông minh.",
+   b:"Trước đây: suy nghĩ mơ hồ"},
+  {t:"Được coaching 1-1 tức thì, mọi lúc",
+   c:"Hãy đóng vai một coach chuyên nghiệp, đặt cho tôi 5 câu hỏi sâu để giúp tôi tự tìm ra giải pháp cho vấn đề này",
+   b:"Trước đây: phải thuê chuyên gia trong lĩnh vực này"},
+  {t:"Biến suy nghĩ lộn xộn thành tư duy có cấu trúc",
+   c:"Dưới đây là các suy nghĩ rời rạc của tôi, hãy hệ thống hóa lại thành một bức tranh logic.\"",
+   b:"Trước đây: phải suy nghĩ rất sâu, có kinh nghiệm mới làm được"},
+  {t:"Tự soi ra điểm mù nhận thức của bản thân",
+   c:"\"Hãy chỉ ra những giả định ngầm và điểm mù tư duy trong lập luận sau của tôi.\"",
+   b:"Trước đây: Luôn nghĩ là mình đúng"},
+  {t:"Tự thiết kế lộ trình học cá nhân hóa 100%",
+   c:"\"Dựa trên mục tiêu, thời gian và năng lực hiện tại của tôi, hãy thiết kế lộ trình học phù hợp nhất.\"",
+   b:"Trước đây: Học theo 1 giáo trình chung"},
+  {t:"Chuyển trải nghiệm sống thành bài học có hệ thống",
+   c:"Dựa trên trải nghiệm sau của tôi, hãy rút ra các bài học và quy luật có thể áp dụng lâu dài",
+   b:"Trước đây: Cần người rất sâu hoặc nhiều năm chiêm nghiệm"},
+  {t:"Nói chuyện với \"phiên bản tương lai\" của chính mình",
+   c:"Hãy đóng vai tôi sau 10 năm nữa, nhìn lại vấn đề hiện tại và cho tôi lời khuyên.",
+   b:"Trước đây: Chỉ là tưởng tượng mơ hồ"},
+  {t:"Tạo người thầy theo phong cách mình chọn",
+   c:"\"Hãy dạy tôi chủ đề này theo phong cách của một người thầy kiên nhẫn, dễ hiểu.\"",
+   b:"Trước đây: Phụ thuộc may mắn gặp đúng thầy"},
+  {t:"Được coaching 1-1 tức thì, mọi lúc",
+   c:"Hãy đóng vai một coach chuyên nghiệp, đặt cho tôi 5 câu hỏi sâu để giúp tôi tự tìm ra giải pháp cho vấn đề này",
+   b:"Trước đây: phải thuê chuyên gia trong lĩnh vực này"},
+ ],
+];
+
+/* ============ STATE ============ */
+const S={
+  lv:0,ls:0,
+  done:JSON.parse(localStorage.getItem('aim_done')||'{}'),
+  ideas:JSON.parse(localStorage.getItem('aim_ideas')||'[]'),
+  xp:parseInt(localStorage.getItem('aim_xp')||'0'),
+  name:localStorage.getItem('aim_name')||'Học viên',
+  showIdeas:false,
+};
+
+function save(){
+  localStorage.setItem('aim_done',JSON.stringify(S.done));
+  localStorage.setItem('aim_ideas',JSON.stringify(S.ideas));
+  localStorage.setItem('aim_xp',''+S.xp);
+  localStorage.setItem('aim_name',S.name);
+}
+
+function isDone(l,s){return !!S.done[l+'-'+s];}
+function markDone(l,s){if(!isDone(l,s)){S.done[l+'-'+s]=true;S.xp+=100;save();}}
+function lvDone(l){let n=0;for(let i=0;i<LESSONS[l].length;i++)if(isDone(l,i))n++;return n;}
+function totalDone(){return Object.keys(S.done).length;}
+function totalLessons(){return LESSONS.reduce((a,b)=>a+b.length,0);}
+
+/* ============ GAS ENDPOINT ============ */
+const GAS_URL='https://script.google.com/macros/s/AKfycbyNYl6E6elC_Ucl6X3hSU3Xz2Iw6Lj_xLyqOlyd7kgfLOMH58Iw_M6rFvwDEljZo_Wn/exec';
+
+/* ── Helpers validate ── */
+function validEmail(e){
+  // Phải có @ và domain thực, không chấp nhận dạng "test@test" hay chỉ 1 ký tự domain
+  return /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(e);
+}
+function validPhone(p){
+  // Loại bỏ khoảng trắng, dấu gạch, ngoặc, dấu +
+  const clean=p.replace(/[\s\-().+]/g,'');
+  // Chỉ cho phép số
+  if(!/^\d+$/.test(clean)) return false;
+  const len=clean.length;
+  // Việt Nam: 09x, 08x, 07x, 05x, 03x → 10 chữ số
+  // Quốc tế (có mã vùng): 7–15 chữ số (chuẩn E.164)
+  if(len<7||len>15) return false;
+  return true;
+}
+function validName(n){
+  // Ít nhất 2 từ, mỗi từ ≥ 1 ký tự, không phải số thuần
+  const trimmed=n.trim();
+  if(trimmed.length<2) return false;
+  if(/^\d+$/.test(trimmed)) return false;
+  return true;
+}
+
+function showErr(id,msg){
+  // Highlight input đỏ + alert
+  const el=document.getElementById(id);
+  el.style.borderColor='var(--red)';
+  el.style.boxShadow='0 0 0 2px rgba(239,68,68,.25)';
+  setTimeout(()=>{el.style.borderColor='';el.style.boxShadow='';},2500);
+  // toast lỗi thay cho alert
+  const t=document.getElementById('wcErrMsg');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(showErr._tid);
+  showErr._tid=setTimeout(()=>{t.style.display='none';},3000);
+  el.focus();
+}
+
+/* ============ WELCOME ============ */
+async function startApp(){
+  const fullName=document.getElementById('nameInput').value.trim();
+  const email=document.getElementById('emailInput').value.trim();
+  const phone=document.getElementById('phoneInput').value.trim();
+
+  if(!validName(fullName)){
+    showErr('nameInput','⚠️ Họ tên không hợp lệ. Vui lòng nhập tên thật của bạn.');return;}
+  if(!validEmail(email)){
+    showErr('emailInput','⚠️ Email không hợp lệ. Ví dụ đúng: ten@gmail.com');return;}
+  if(!validPhone(phone)){
+    showErr('phoneInput','⚠️ Số điện thoại không hợp lệ. Nhập 10 số (VN) hoặc số quốc tế có mã vùng.');return;}
+
+  const btn=document.getElementById('wcBtn');
+  btn.disabled=true;btn.textContent='⏳ Đang gửi...';
+
+  try{
+    const fd=new FormData();
+    fd.append('fullName',fullName);
+    fd.append('email',email);
+    fd.append('phone',phone);
+    await fetch(GAS_URL,{method:'POST',mode:'no-cors',body:fd});
+  }catch(e){}
+
+  document.getElementById('wcForm').style.display='none';
+  document.getElementById('wcErrMsg').style.display='none';
+  const toast=document.getElementById('wcToast');toast.style.display='block';
+
+  S.name=fullName;save();
+  document.getElementById('sbName').textContent=S.name;
+  document.getElementById('sbAv').textContent=S.name.charAt(0).toUpperCase();
+
+  setTimeout(()=>{
+    document.getElementById('welcome').style.display='none';
+    render();
+  },1600);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sbName').textContent=S.name;
+  document.getElementById('sbAv').textContent=S.name.charAt(0).toUpperCase();
+  render();
+});
+
+/* ============ RENDER ============ */
+function renderSb(){
+  const el=document.getElementById('sbList');el.innerHTML='';
+  LESSONS.forEach((lv,i)=>{
+    const done=lvDone(i),tot=lv.length,pct=Math.round(done/tot*100);
+    const act=i===S.lv,dn=done===tot;
+    const d=document.createElement('div');
+    d.className=`sb-item ${dn?'done':''} ${act?'active':''}`;
+    d.onclick=()=>{S.lv=i;S.ls=0;render();};
+    d.innerHTML=`<div class="sb-num">${dn?'✓':i+1}</div>
+    <div class="sb-info">
+      <div class="sb-name">Cấp độ ${i+1}</div>
+      <div class="sb-cnt">${done}/${tot}</div>
+      <div class="sb-bar"><div class="sb-barfill" style="width:${pct}%;background:${LVCOLORS[i]}"></div></div>
+    </div>`;
+    el.appendChild(d);
+  });
+}
+
+function renderTop(){
+  const l=S.lv,s=S.ls,tot=LESSONS[l].length;
+  document.getElementById('tbLv').textContent=`Cấp độ ${l+1}`;
+  document.getElementById('tbLvName').textContent=LVNAMES[l];
+  document.getElementById('tbXp').textContent=S.xp.toLocaleString();
+  document.getElementById('tbProg').textContent=`${s+1}/${tot}`;
+  document.getElementById('tbProgFill').style.width=`${((s+1)/tot)*100}%`;
+  const td=totalDone(),tl=totalLessons(),pct=Math.max(1,Math.round(td/tl*100));
+  document.getElementById('tbarFill').style.width=pct+'%';
+  document.getElementById('tbarPct').textContent=pct+'%';
+}
+
+function renderLesson(){
+  const l=S.lv,s=S.ls,lesson=LESSONS[l][s];
+  const gn=LESSONS.slice(0,l).flat().length+s+1;
+  const saved=S.ideas.some(x=>x.id===l+'-'+s);
+  document.getElementById('lessonInner').innerHTML=`
+    <div class="breadcrumb">
+      <span>AI MASTER</span><span class="bc-sep">›</span>
+      <span>Cấp độ ${l+1}</span><span class="bc-sep">›</span>
+      <span class="bc-curr">Bài ${gn}</span>
+    </div>
+    <h1 class="l-title">${lesson.t}</h1>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-tl">
+          <div class="cic cic-v">🤖</div>
+          <span class="ctag ctag-v">CÂU LỆNH AI</span>
+        </div>
+        <button class="copy-btn" id="cpyBtn" onclick="cpyCmd()">📋 Sao chép</button>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body"><div class="cmd-text" id="cmdTxt">${lesson.c}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-tl">
+          <div class="cic cic-g">✨</div>
+          <span class="ctag ctag-g">LỢI ÍCH</span>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">${lesson.b}</div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-tl">
+          <div class="cic cic-y">💡</div>
+          <span class="ctag ctag-y">Ý TƯỞNG HAY CẦN LƯU LẠI</span>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <button class="save-btn ${saved?'saved':''}" id="saveBtn" onclick="saveIdea()">
+          ${saved?'✅ Đã lưu ý tưởng này':'💾 Lưu ý tưởng này'}
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('fcNum').textContent=s+1;
+  document.getElementById('fcTot').textContent=LESSONS[l].length;
+  document.getElementById('btnP').disabled=(l===0&&s===0);
+  document.getElementById('lessonWrap').scrollTop=0;
+}
+
+function renderIdeas(){
+  const g=document.getElementById('ideasGrid');
+  const c=document.getElementById('ideasCt');
+  c.textContent=`${S.ideas.length} ý tưởng`;
+  if(!S.ideas.length){g.innerHTML='<span class="iempty">Chưa có ý tưởng nào được lưu.</span>';return;}
+  g.innerHTML=S.ideas.map((x,i)=>{
+    // parse lv-ls from id e.g. "2-4"
+    const parts=x.id.split('-');
+    const lv=parseInt(parts[0]),ls=parseInt(parts[1]);
+    const gn=LESSONS.slice(0,lv).flat().length+ls+1;
+    return `<div class="ipill" style="cursor:pointer;" onclick="goToIdea(${lv},${ls})" title="Nhảy đến bài ${gn}">
+      <span style="background:rgba(245,197,24,.18);color:var(--gold);font-weight:800;font-size:.68rem;padding:.1rem .4rem;border-radius:4px;margin-right:.2rem;">Bài ${gn}</span>
+      ${x.title}
+      <span class="ix" onclick="event.stopPropagation();delIdea(${i})">✕</span>
+    </div>`;
+  }).join('');
+}
+
+function goToIdea(lv,ls){
+  S.lv=lv;S.ls=ls;
+  S.showIdeas=false;
+  document.getElementById('ideasPanel').classList.remove('open');
+  render();
+  // scroll bài học về đầu
+  setTimeout(()=>{
+    document.getElementById('lessonWrap').scrollTop=0;
+  },80);
+}
+
+function render(){renderSb();renderTop();renderLesson();renderIdeas();}
+
+/* ============ ACTIONS ============ */
+function nav(dir){
+  const l=S.lv,s=S.ls;markDone(l,s);
+  if(dir===1){
+    if(s<LESSONS[l].length-1){S.ls++;}
+    else if(l<LESSONS.length-1){
+      // show level complete
+      document.getElementById('ovLvTxt').textContent=`Cấp độ ${l+1}`;
+      document.getElementById('ovBai').textContent=LESSONS[l].length;
+      document.getElementById('lvOverlay').classList.add('show');
+      renderSb();renderTop();
+      return;
+    } else {
+      // final
+      document.getElementById('finalXp').textContent=S.xp.toLocaleString();
+      document.getElementById('finalOverlay').classList.add('show');
+      renderSb();renderTop();
+      return;
+    }
+  } else {
+    if(s>0){S.ls--;}
+    else if(l>0){S.lv--;S.ls=LESSONS[S.lv].length-1;}
+  }
+  render();
+}
+
+function nextLevel(){
+  document.getElementById('lvOverlay').classList.remove('show');
+  if(S.lv<LESSONS.length-1){S.lv++;S.ls=0;render();}
+}
+
+function reviewLevel(){
+  document.getElementById('lvOverlay').classList.remove('show');
+  S.ls=0;render();
+}
+
+function goHome(){
+  document.getElementById('finalOverlay').classList.remove('show');
+  S.lv=0;S.ls=0;render();
+}
+
+function cpyCmd(){
+  navigator.clipboard.writeText(document.getElementById('cmdTxt').textContent).then(()=>{
+    const b=document.getElementById('cpyBtn');
+    b.textContent='✅ Đã sao chép!';b.classList.add('ok');
+    setTimeout(()=>{b.textContent='📋 Sao chép';b.classList.remove('ok');},2000);
+  });
+}
+
+function saveIdea(){
+  const id=S.lv+'-'+S.ls;
+  const idx=S.ideas.findIndex(x=>x.id===id);
+  if(idx>=0)S.ideas.splice(idx,1);
+  else S.ideas.push({id,title:LESSONS[S.lv][S.ls].t.substring(0,35)+(LESSONS[S.lv][S.ls].t.length>35?'...':'')});
+  save();renderLesson();renderIdeas();
+}
+
+function delIdea(i){S.ideas.splice(i,1);save();renderIdeas();renderLesson();}
+
+function toggleIdeas(){
+  S.showIdeas=!S.showIdeas;
+  document.getElementById('ideasPanel').classList.toggle('open',S.showIdeas);
+}
+
+// Footer S.name logic removed
+</script>
+</body>
+</html>
